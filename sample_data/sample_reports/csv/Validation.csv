@@ -1,0 +1,4 @@
+﻿User_Input,NCBI_Organism_Name,Taxonomy_ID,Accession,Is_Match,Mismatch_Type,Details
+Pseudomonas putida,Pseudomonas aeruginosa PAO1,208964,GCA_000006765.1,MISMATCH,ORGANISM_NAME_MISMATCH,User input 'Pseudomonas putida' differs from NCBI official name 'Pseudomonas aeruginosa PAO1'
+Escherichia coli K-12,Escherichia coli str. K-12 substr. MG1655,511145,GCA_000005845.2,MATCH,,"Species-level match with strain variance: user='Escherichia coli K-12', NCBI='Escherichia coli str. K-12 substr. MG1655'"
+Streptococcus pneumoniae TIGR4,Streptococcus pneumoniae TIGR4,170187,GCF_000006885.1,MATCH,,Matched NCBI organism 'Streptococcus pneumoniae TIGR4'
