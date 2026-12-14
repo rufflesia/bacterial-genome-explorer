@@ -1,0 +1,43 @@
+QMainWindow, QDialog {
+    background-color: #F8FAFC;
+    color: #0F172A;
+    font-family: "Segoe UI", "Inter", "SF Pro Text", "Helvetica Neue", sans-serif;
+    font-size: 13px;
+}
+QWidget { color: #0F172A; }
+QWidget#Sidebar, QWidget#WizardSidebar {
+    background-color: #FFFFFF;
+    border-right: 1px solid #E2E8F0;
+}
+QWidget#WizardFooter {
+    background-color: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+}
+QListWidget#NavList {
+    background-color: transparent; border: none; outline: none; color: #475569;
+}
+QListWidget#NavList::item { padding: 10px 14px; border-radius: 8px; margin: 2px 8px; }
+QListWidget#NavList::item:selected { background-color: #2563EB; color: #FFFFFF; font-weight: 600; }
+QFrame.KpiCard, QFrame.Card {
+    background-color: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 14px;
+}
+QFrame.InfoBanner { background-color: #EFF6FF; border: 1px solid #93C5FD; border-radius: 10px; padding: 12px; }
+QFrame.WarnBanner { background-color: #FFFBEB; border: 1px solid #F59E0B; border-radius: 10px; padding: 12px; }
+QFrame.SuccessBanner { background-color: #ECFDF5; border: 1px solid #10B981; border-radius: 10px; padding: 12px; }
+QLabel.StepItem { padding: 10px 12px; border-radius: 8px; color: #64748B; font-weight: 500; }
+QLabel.StepItemActive { padding: 10px 12px; border-radius: 8px; background-color: #2563EB; color: #FFFFFF; font-weight: 600; }
+QLabel.StepItemDone { padding: 10px 12px; border-radius: 8px; color: #059669; font-weight: 600; }
+QLabel.MutedText { color: #64748B; }
+QLabel.PageTitle { font-size: 21px; font-weight: 700; color: #0F172A; }
+QLabel.PageSubtitle { font-size: 13px; color: #64748B; }
+QPushButton { background-color: #2563EB; color: #FFFFFF; border: none; border-radius: 8px; padding: 8px 16px; font-weight: 600; }
+QPushButton:hover { background-color: #1D4ED8; }
+QPushButton:disabled { background-color: #E2E8F0; color: #94A3B8; }
+QPushButton.SecondaryBtn { background-color: #F1F5F9; color: #0F172A; border: 1px solid #CBD5E1; }
+QPushButton.SuccessBtn { background-color: #059669; color: #FFFFFF; }
+QPushButton.DangerBtn { background-color: #DC2626; color: #FFFFFF; }
+QLineEdit, QTextEdit, QComboBox, QSpinBox, QDoubleSpinBox, QTableWidget {
+    background-color: #FFFFFF; color: #0F172A; border: 1px solid #CBD5E1; border-radius: 8px; padding: 7px 10px;
+}
+QProgressBar { background-color: #E2E8F0; border: 1px solid #CBD5E1; border-radius: 6px; text-align: center; min-height: 20px; font-weight: 600; }
+QProgressBar::chunk { background-color: #10B981; border-radius: 5px; }

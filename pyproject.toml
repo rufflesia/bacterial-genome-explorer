@@ -1,0 +1,11 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bacterial-genome-explorer"
+version = "1.0.0"
+requires-python = ">=3.10"
+
+[project.scripts]
+bacterial-genome-explorer = "app.main:main"
