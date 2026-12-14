@@ -14,7 +14,7 @@ from app.infrastructure.filesystem.atomic_io import atomic_write_json
 
 APP_NAME = "BacterialGenomeExplorer"
 APP_DISPLAY_NAME = "Bacterial Genome Explorer"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.1.0"
 
 
 def default_user_data_dir() -> Path:
@@ -124,6 +124,19 @@ class AppConfig(BaseModel):
     language: str = "en"
     last_project_id: Optional[int] = None
 
+    @classmethod
+    def for_data_dir(cls, base_dir: Path) -> "AppConfig":
+        base = Path(base_dir)
+        return cls(
+            data_dir=str(base),
+            downloads_dir=str(base / "downloads"),
+            tools_dir=str(base / "tools"),
+            db_path=str(base / "bge.sqlite3"),
+            backup_dir=str(base / "backups"),
+            logs_dir=str(base / "logs"),
+            reports_dir=str(base / "reports"),
+        )
+
     def ensure_directories(self) -> None:
         for p in [
             Path(self.data_dir),
@@ -138,8 +151,11 @@ class AppConfig(BaseModel):
 
 
 class ConfigManager:
-    def __init__(self, config_dir: Optional[Path] = None) -> None:
-        self.config_dir = config_dir or default_user_config_dir()
+    def __init__(self, config_dir: Optional[Path] = None, data_dir: Optional[Path] = None) -> None:
+        self._isolated_data_dir: Optional[Path] = (
+            Path(data_dir) if data_dir is not None else (Path(config_dir) / "data" if config_dir is not None else None)
+        )
+        self.config_dir = Path(config_dir) if config_dir is not None else default_user_config_dir()
         self.config_dir.mkdir(parents=True, exist_ok=True)
         self.config_file = self.config_dir / "config.json"
         self.secrets = SecretStore(self.config_dir)
@@ -154,7 +170,7 @@ class ConfigManager:
                 return cfg
             except Exception:
                 pass
-        cfg = AppConfig()
+        cfg = AppConfig.for_data_dir(self._isolated_data_dir) if self._isolated_data_dir is not None else AppConfig()
         cfg.ensure_directories()
         return cfg
 
