@@ -3,12 +3,10 @@ from __future__ import annotations
 import logging
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
-from typing import Callable, List, Optional
+from typing import Callable, List
 
 
 class CallbackLogHandler(logging.Handler):
-    """Forwards log records to UI or event bus listeners safely."""
-
     def __init__(self) -> None:
         super().__init__()
         self._callbacks: List[Callable[[str, str], None]] = []
@@ -37,6 +35,21 @@ def get_callback_handler() -> CallbackLogHandler:
     return _CALLBACK_HANDLER
 
 
+def shutdown_logging() -> None:
+    root_logger = logging.getLogger("bge")
+    for handler in list(root_logger.handlers):
+        if isinstance(handler, logging.FileHandler):
+            try:
+                handler.flush()
+            except Exception:
+                pass
+            try:
+                handler.close()
+            except Exception:
+                pass
+            root_logger.removeHandler(handler)
+
+
 def configure_logging(log_dir: Path, level: int = logging.INFO) -> logging.Logger:
     log_dir.mkdir(parents=True, exist_ok=True)
     log_file = log_dir / "bacterial_genome_explorer.log"
@@ -44,23 +57,29 @@ def configure_logging(log_dir: Path, level: int = logging.INFO) -> logging.Logge
     root_logger = logging.getLogger("bge")
     root_logger.setLevel(level)
 
-    if not root_logger.handlers:
-        fmt = logging.Formatter(
-            "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
-            datefmt="%Y-%m-%d %H:%M:%S",
-        )
-        file_handler = RotatingFileHandler(
-            log_file, maxBytes=5 * 1024 * 1024, backupCount=5, encoding="utf-8"
-        )
-        file_handler.setFormatter(fmt)
+    fmt = logging.Formatter(
+        "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+    )
 
+    shutdown_logging()
+
+    file_handler = RotatingFileHandler(
+        log_file, maxBytes=5 * 1024 * 1024, backupCount=5, encoding="utf-8"
+    )
+    file_handler.setFormatter(fmt)
+    root_logger.addHandler(file_handler)
+
+    if not any(
+        isinstance(h, logging.StreamHandler) and not isinstance(h, logging.FileHandler)
+        for h in root_logger.handlers
+    ):
         console_handler = logging.StreamHandler()
         console_handler.setFormatter(fmt)
-
-        _CALLBACK_HANDLER.setFormatter(fmt)
-
-        root_logger.addHandler(file_handler)
         root_logger.addHandler(console_handler)
+
+    if _CALLBACK_HANDLER not in root_logger.handlers:
+        _CALLBACK_HANDLER.setFormatter(fmt)
         root_logger.addHandler(_CALLBACK_HANDLER)
 
     return root_logger
