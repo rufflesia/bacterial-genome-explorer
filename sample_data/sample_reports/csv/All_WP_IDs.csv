@@ -1,0 +1,8 @@
+﻿Organism,Assembly,WP_Accession,Protein_Name,Gene_Name
+Escherichia coli str. K-12 substr. MG1655,GCA_000005845.2,WP_000018290.1,DNA-directed RNA polymerase subunit beta,rpoB
+Pseudomonas aeruginosa PAO1,GCA_000006765.1,WP_003082451.1,outer membrane porin OprF,oprF
+Pseudomonas aeruginosa PAO1,GCA_000006765.1,WP_003091112.1,exotoxin A,toxA
+Streptococcus pneumoniae TIGR4,GCF_000006885.1,WP_000105992.1,manganese ABC transporter substrate-binding lipoprotein PsaA,psaA
+Streptococcus pneumoniae TIGR4,GCF_000006885.1,WP_000148209.1,pneumolysin,ply
+Streptococcus pneumoniae TIGR4,GCF_000006885.1,WP_000419283.1,pneumococcal surface protein A,pspA
+Streptococcus pneumoniae TIGR4,GCF_000006885.1,WP_000729412.1,choline binding protein A,cbpA
