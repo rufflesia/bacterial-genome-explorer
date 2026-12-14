@@ -10,7 +10,7 @@ from app.domain.services.organism_service import OrganismService
 from app.domain.services.project_service import ProjectService
 from app.domain.services.workflow_service import WorkflowService
 from app.infrastructure.database.repository import DatabaseRepository
-from app.infrastructure.logging.logger import configure_logging, get_logger
+from app.infrastructure.logging.logger import configure_logging, get_logger, shutdown_logging
 from app.infrastructure.ncbi.api_engine import NCBIAPIEngine
 from app.infrastructure.ncbi.cli_engine import NCBIDatasetsCLIEngine
 from app.infrastructure.ncbi.manager import NCBIManager
@@ -77,3 +77,4 @@ class ApplicationContext:
         self.config.last_project_id = self.project_service.active_project_id
         self.config_manager.save(self.config)
         self.task_manager.shutdown(wait=True)
+        shutdown_logging()
