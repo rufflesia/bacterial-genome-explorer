@@ -1,0 +1,5 @@
+﻿Organism,Assembly,Protein_Family,Protein_Name,Accession,WP_Accession,Gene,Length,Match_Method,Identity,Coverage,E_Value,Domain_Hit,Confidence,Notes
+Streptococcus pneumoniae TIGR4,GCF_000006885.1,Ply,pneumolysin,WP_000148209.1,WP_000148209.1,ply,160,ANNOTATION,,,,,ANNOTATION_ONLY,Exact gene annotation match ('Ply'); sequence/domain confirmation required.
+Streptococcus pneumoniae TIGR4,GCF_000006885.1,PsaA,manganese ABC transporter substrate-binding lipoprotein PsaA,WP_000105992.1,WP_000105992.1,psaA,160,ANNOTATION,,,,,ANNOTATION_ONLY,Exact gene annotation match ('PsaA'); sequence/domain confirmation required.
+Streptococcus pneumoniae TIGR4,GCF_000006885.1,PspA,pneumococcal surface protein A,WP_000419283.1,WP_000419283.1,pspA,160,ANNOTATION,,,,,ANNOTATION_ONLY,Exact gene annotation match ('PspA'); sequence/domain confirmation required.
+Streptococcus pneumoniae TIGR4,GCF_000006885.1,PspC,choline binding protein A,WP_000729412.1,WP_000729412.1,cbpA,160,ANNOTATION,,,,,ANNOTATION_ONLY,Exact gene annotation match ('CbpA'); sequence/domain confirmation required.

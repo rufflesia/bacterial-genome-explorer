@@ -1,0 +1,1 @@
+"""Bacterial Genome Explorer package."""
