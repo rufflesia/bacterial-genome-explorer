@@ -1,0 +1,6 @@
+[
+  {"name": "PspA", "synonyms": ["pneumococcal surface protein A", "pspA"], "description": "Choline-binding virulence surface protein A", "evalue_threshold": 1e-5, "identity_threshold": 40.0, "coverage_threshold": 60.0},
+  {"name": "PspC", "synonyms": ["CbpA", "SpsA", "choline binding protein A", "pneumococcal surface protein C"], "description": "Choline-binding factor H-binding surface protein C", "evalue_threshold": 1e-5, "identity_threshold": 40.0, "coverage_threshold": 60.0},
+  {"name": "Ply", "synonyms": ["pneumolysin", "thiol-activated cytolysin", "ply"], "description": "Cholesterol-dependent pore-forming cytolysin", "evalue_threshold": 1e-5, "identity_threshold": 50.0, "coverage_threshold": 65.0},
+  {"name": "PsaA", "synonyms": ["pneumococcal surface adhesin A", "manganese ABC transporter substrate-binding lipoprotein", "psaA"], "description": "Manganese-binding surface lipoprotein adhesin", "evalue_threshold": 1e-5, "identity_threshold": 50.0, "coverage_threshold": 65.0}
+]
